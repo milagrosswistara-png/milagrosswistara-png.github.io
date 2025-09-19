@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Ubuntu', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #020025;
+  color: #ffffff;
+}
+
+/* Imágenes seguras */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Banner */
+.responsive-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 15px;
+  margin: 32px auto;
+}
+
+/* Personajes */
+#personajes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.personaje-card {
+  text-align: center;
+  background: #1a1a3d;
+  border-radius: 12px;
+  padding: 16px;
+  position: relative;
+}
+
+.personaje {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.toggle-label picture,
+.toggle-label img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  margin: 0 auto;
+  display: block;
+}
+
+.toggle-label h3 {
+  margin: 12px 0 8px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.flecha {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: solid #ccc;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.descripcion {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.toggle-checkbox {
+  display: none;
+}
+
+.toggle-checkbox:checked + .toggle-label + .descripcion {
+  display: block;
+}
+
+.toggle-checkbox:checked + .toggle-label .flecha {
+  transform: rotate(225deg);
+}
+
+/* Título de sección */
+.titulo-personajes {
+  text-align: center;
+  font-size: 32px;
+  margin: 32px auto 16px;
+}
+
+/* Resumen */
+#resumen {
+  max-width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.Resumen {
+  text-align: justify;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.extra-text {
+  display: none;
+}
+
+.toggle-checkbox:checked ~ .Resumen .extra-text {
+  display: inline;
+}
+
+.leer-toggle::after {
+  content: " Leer más";
+  color: #ccc;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.toggle-checkbox:checked ~ .Resumen .leer-toggle::after {
+  content: " Leer menos";
+}
+
+/* Comentarios */
+#comentarios {
+  margin-bottom: 48px;
+}
+
+.comentario {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Footer */
+.footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-top,
+.footer-middle,
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer-bottom .social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-bottom img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 5px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer-bottom a {
+  text-decoration: underline;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.footer-bottom a:hover {
+  transform: scale(1.1);
+  color: #1e90ff;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .responsive-image {
+    border-radius: 8px;
+    margin: 32px auto;
+  }
+
+  #personajes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #resumen {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .comentario {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .footer-top,
+  .footer-middle,
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .responsive-image {
+    border-radius: 12px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  #personajes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .personaje {
+    border-radius: 12px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .footer {
+    padding: 40px;
+  }
+
+  .footer-top {
+    gap: 40px;
+  }
+
+  .footer-middle {
+    gap: 40px;
+  }
+
+  .footer-bottom {
+    gap: 60px;
+  }
+
+  .footer-bottom img {
+    width: 50px;
+    height: 50px;
+  }
+}
